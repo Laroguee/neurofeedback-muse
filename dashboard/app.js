@@ -2387,6 +2387,14 @@
     if (originTextEl) {
       originTextEl.innerHTML = `Clasificación según tiempo en <strong>Zona Objetivo (${focusedPct}%)</strong> y modulación rítmica:`;
     }
+
+    // Progresión de la próxima sesión (muñequito de pesas, ver progresion.js). Solo para sesiones
+    // cargadas desde la nube: un archivo local puede traer un id que coincida con otra sesión.
+    if (window.ProgresionPesas) {
+      const sesionNube = (!lastLoadedLocalSource && metadata && metadata.usuario_id && metadata.session_id)
+        ? String(metadata.session_id) : null;
+      window.ProgresionPesas.actualizar(sesionNube, (id) => supabaseRestRpc('leer_progresion_p3', { p_sesion_id: id }));
+    }
   }
 
   // Comentario narrativo en lenguaje claro para el cliente (sin tecnicismos de bandas)

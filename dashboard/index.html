@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261119-2">
+  <link rel="stylesheet" href="progresion.css?v=20261125-1">
 </head>
 <body class="mode-auto">
   <div class="page-wrapper">
@@ -352,7 +353,7 @@
               </div>
             </div>
 
-            <!-- Columna Derecha: Insignia Ilustrada con Explicación de Inferencia de Estado -->
+            <!-- Columna Derecha: Insignia Ilustrada (estado + progresión de la próxima sesión) -->
             <div class="draft-thriving-column">
               <div class="thriving-cloud-badge" id="thriving-badge-card">
                 <div class="thriving-header-tag" id="thriving-status-title">Focused!</div>
@@ -371,25 +372,12 @@
                     <path d="M69 82L63 106" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
                     <path d="M77 82L84 106" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
                   </svg>
+                  <!-- Progresión de la próxima sesión (muñequito de pesas): lo llena progresion.js -->
+                  <div class="pp-root" id="progresion-pesas" hidden aria-live="polite"></div>
                 </div>
                 <p class="thriving-status-desc" id="thriving-status-desc">
                   Lograste modular tu actividad cerebral dentro de los parámetros objetivo de la sesión.
                 </p>
-                <div class="thriving-origin-box" id="thriving-origin-box">
-                  <span class="origin-box-title">Inferencia de Estado Neurofisiológico</span>
-                  <p class="origin-box-text" id="thriving-origin-text">
-                    Clasificación estimada según tiempo en <strong>Zona Objetivo (Muy bien + Bien)</strong>:
-                  </p>
-                  <ul class="origin-tiers-list">
-                    <li id="tier-thriving"><strong>Thriving (Dominio):</strong> 60% o más en zona objetivo</li>
-                    <li id="tier-focused"><strong>Focused (Enfocado):</strong> 35% a 59% en zona objetivo</li>
-                    <li id="tier-building"><strong>En práctica:</strong> menos de 35% en zona objetivo</li>
-                  </ul>
-                  <div class="inference-source-pill" id="inference-source-pill" title="Módulo preparado para conectar a base de datos y modelo de Machine Learning">
-                    <span class="source-dot"></span>
-                    <span id="inference-source-label">Inferencia: Motor Heurístico Local (Listo para API/BD)</span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -743,6 +731,7 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="progresion.js?v=20261125-1"></script>
   <script src="app.js?v=20261119-2"></script>
 </body>
 </html>

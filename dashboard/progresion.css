@@ -1,0 +1,85 @@
+/* Cuadro de progresión · muñequito de pesas (Proyecto 4 → dashboard de P3).
+   Va dentro del cuadro "Focused!" (#thriving-badge-card). Usa las variables de styles.css. */
+
+.pp-root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pp-root[hidden] { display: none; }
+
+.pp-escena { width: 100%; display: flex; justify-content: center; }
+.pp-escena svg {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.pp-leyenda {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.64rem;
+  color: var(--text-dim);
+}
+.pp-ley i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.pp-ley-hoy i { background: #5A6B86; }
+.pp-ley-mas i { background: var(--color-cyan); box-shadow: 0 0 6px var(--color-cyan); }
+.pp-ley-menos i { border: 1.5px dashed #94A3B8; }
+
+.pp-pastilla {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.pp-subir { color: #FACC15; }
+.pp-bajar { color: var(--color-cyan); }
+.pp-mantener { color: #34D399; }
+.pp-neutro { color: var(--text-muted); }
+
+.pp-detalle {
+  margin: 0;
+  max-width: 260px;
+  font-size: 0.73rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Capa que ondea y gota de esfuerzo del muñequito */
+.pp-capa {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: pp-ondea 2.2s ease-in-out infinite alternate;
+}
+.pp-gota { animation: pp-gota 1.6s ease-in infinite; }
+@keyframes pp-ondea {
+  from { transform: skewX(-2.5deg) scaleY(1); }
+  to   { transform: skewX(2.5deg) scaleY(1.03); }
+}
+@keyframes pp-gota {
+  0%   { transform: translateY(0); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateY(16px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-capa, .pp-gota { animation: none; }
+}
