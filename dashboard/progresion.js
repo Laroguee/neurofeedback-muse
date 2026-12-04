@@ -162,8 +162,8 @@
                det: 'Tu entrenador definirá cómo será tu próxima sesión.' };
     }
     if (d.estado === 'referencia') {
-      return { cls: 'neutro', txt: 'SESIÓN DE REFERENCIA', platos: BASE, pose: 'arriba', cara: 'neutro',
-               det: 'Con más sesiones podremos indicarte cómo ajustar el peso.' };
+      return { cls: 'neutro', txt: 'SESIÓN MUY CORTA', platos: BASE, pose: 'arriba', cara: 'neutro',
+               det: 'Esta sesión fue muy corta para calcular el ajuste: tu próxima sesión mantiene el mismo peso.' };
     }
     const paso = Math.max(1, Math.min(3, Math.abs(d.platos - BASE)));
     const pct = Math.round(d.pct);
@@ -192,6 +192,7 @@
 
   function ocultar() {
     cancelAnimationFrame(raf);
+    clearTimeout(sondeo.timer);
     const n = nodos();
     if (n.raiz) { n.raiz.hidden = true; n.raiz.innerHTML = ''; }
     if (n.viejo) n.viejo.style.display = '';       // vuelve la ilustración original
@@ -259,6 +260,23 @@
   let lectura = { id: null, t: 0, promesa: null };
   const VIGENCIA_MS = 15000;
 
+  // Mientras P4 calcula (estado 'pendiente' → "CALCULANDO…") se vuelve a preguntar cada ESPERA_MS, sin refrescar
+  // la página. La ingesta tarda ~1-2 min tras subir la sesión; se deja de preguntar a los ~5 min.
+  const ESPERA_MS = 4000, MAX_ESPERAS = 75;
+  let sondeo = { id: null, n: 0, timer: 0 };
+
+  function seguirEsperando(id, leer, token) {
+    if (sondeo.id !== id) sondeo = { id, n: 0, timer: 0 };
+    clearTimeout(sondeo.timer);
+    if (sondeo.n >= MAX_ESPERAS) return;
+    sondeo.timer = setTimeout(() => {
+      if (token !== contador) return;              // ya hay una llamada más nueva (que sigue esperando por su cuenta)
+      sondeo.n += 1;
+      lectura = { id: null, t: 0, promesa: null }; // no reutilizar la respuesta 'pendiente'
+      actualizar(id, leer);
+    }, ESPERA_MS);
+  }
+
   function actualizar(sesionId, leer) {
     const token = ++contador;
     if (!sesionId || typeof leer !== 'function') { ocultar(); return; }
@@ -274,6 +292,8 @@
         const datos = validar(respuesta);
         if (!datos) { ocultar(); return; }
         pintar(String(sesionId), datos);
+        if (datos.estado === 'pendiente') seguirEsperando(id, leer, token);
+        else clearTimeout(sondeo.timer);
       })
       .catch((err) => {
         if (token !== contador) return;
